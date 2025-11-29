@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <title>Form Validation</title>
+    </head>
+    <body>
+    <h3>Registration Form</h3>
+    <form onsubmit="validation()">
+        <label>Name:</label>
+        <input type="text" id="name";>
+        <br>
+        <label>Phone No:</label>
+        <input type="text" id="phone";>
+        <br>
+        <label>Email:</label>
+        <input type="text" id="email";>
+        <br>
+        <label>Zip Code:</label>
+        <input type="text" id="zip";>
+        <br>
+        <input type="submit">
+        <br>
+     </form>  
+<script>
+function validation()
+{  
+ let name=document.getElementById("name").value;  
+ let phone=document.getElementById("phone").value;
+ let email=document.getElementById("email").value;
+ let zip=document.getElementById("zip").value;
+if(name=="")
+{
+alert("Please enter name!")
+return false;
+}
+if(phone=="" && phone.length!=10)
+{
+alert("Please enter 10 digit phone number!")
+return false;
+}
+if(!/^[6-9]\d{9}$/.test(phone))
+{
+alert("please enter valid phone number with first digit(6-9)!");
+}
+if(email=="")
+{
+alert("Please enter your email!");
+return false;
+}
+if(!/^[^ ]+@[^]+\.[a-z]{2,3}$/.test(email))
+{
+alert("please enter valid email!");
+}
+
+if(zip=="")
+{
+alert("Please enter zipcode!")
+return false;
+}
+if(!/^\d{6}$/.test(zip))
+{
+alert("please enter 6 digit number!");
+}
+
+}
+</script>
+</body>
+</html>
